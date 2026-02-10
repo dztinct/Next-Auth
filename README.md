@@ -1,36 +1,144 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Authentication with Better Auth
 
-## Getting Started
+A **production-ready authentication system** built with **Next.js App Router** and **Better Auth**, featuring email/password auth, OAuth, role-based access, session management, and full account lifecycle features.
 
-First, run the development server:
+This project demonstrates how to build **secure, scalable authentication** in a modern Next.js application using **server components, Prisma, and PostgreSQL**.
+
+## Features
+
+### Core Stack
+
+* **Next.js (App Router)**
+* **Better Auth** (session-based authentication)
+* **Prisma ORM**
+* **PostgreSQL (Prisma Postgres)**
+* **TypeScript-first setup**
+
+### Authentication
+
+* Email **sign-up** & **sign-in**
+* **Email verification** (Resend)
+* **Forgot password / Reset password**
+* **Social login** with:
+
+  * Google (OAuth)
+  * GitHub (OAuth)
+
+### User & Session Management
+
+* **Custom User type** with additional fields (e.g. `role`)
+* **Load session & user data on the server (SSR)**
+* **Protected routes & layouts**
+* **Request deduplication** using `React.cache`
+* **Revoke all sessions** (logout everywhere)
+
+### Authorization
+
+* **Admin role support**
+* Role-based UI & route protection
+* Admin-only routes & components
+
+### Account Management
+
+* Update user **profile data**
+* Upload & change **profile image**
+* Change **email address**
+* Change **password**
+
+### Developer Experience
+
+* Custom auth **hooks**
+
+  * Password validation rules
+  * Typed `APIError` handling
+* Clean separation of **server vs client components**
+* Predictable redirects using:
+
+  * Route groups
+  * `layout.tsx`
+  * `usePathname`
+  * `useSearchParams`
+
+## Key Concepts Implemented
+
+### Server-Side Session Loading (SSR)
+
+* Sessions are fetched **on the server**
+* No client-side auth flicker
+* Works seamlessly with layouts and server components
+
+### Request Deduplication
+
+* Uses `React.cache` to prevent duplicate session queries per request
+
+### Role-Based Access Control
+
+* User roles stored in the database
+* Admin routes and UI protected at layout & component level
+
+## Database
+
+* **Prisma** used for schema & migrations
+* **PostgreSQL** as the primary database
+* Custom `User` model with:
+
+  * Role
+  * Email verification state
+  * Profile image
+  * Timestamps
+
+## Email & Security
+
+* **Resend** for transactional emails:
+
+  * Email verification
+  * Password reset
+* Secure token-based verification flows
+* Session revocation support
+
+## 🚀 Getting Started
+
+### 1 Clone the repository
+
+```bash
+git clone https://github.com/your-username/your-repo.git
+cd your-repo
+```
+
+### 2 Install dependencies
+
+```bash
+npm install
+```
+
+### 3 Environment variables
+
+Create a `.env` file:
+
+```env
+DATABASE_URL=postgresql://...
+BETTER_AUTH_SECRET=your-secret
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+GITHUB_CLIENT_ID=...
+GITHUB_CLIENT_SECRET=...
+RESEND_API_KEY=...
+```
+
+### 4 Run Prisma
+
+```bash
+npx prisma migrate dev
+npx prisma generate
+```
+
+### 5 Start the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📜 License
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+MIT — feel free to use this project as a base for your own applications.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
