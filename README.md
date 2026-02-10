@@ -138,7 +138,7 @@ npx prisma generate
 npm run dev
 ```
 
-## 📜 License
+## License
 
 MIT — feel free to use this project as a base for your own applications.
 
